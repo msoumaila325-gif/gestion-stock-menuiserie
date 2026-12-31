@@ -30,7 +30,7 @@ async function principal() {
   if (!etapes.length) throw new Error(`Commande inconnue : ${action}`);
 
   let code = 0, courant: ReturnType<typeof lancer> | null = null;
-  for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => courant?.enfant.kill(signal));
+  for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => courant?.enfant.kill('SIGTERM'));
   for (const etape of etapes) {
     courant = lancer(etape, env);
     code = await courant.fin;
