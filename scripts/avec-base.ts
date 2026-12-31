@@ -18,9 +18,12 @@ async function principal() {
   const prisma = 'node_modules/prisma/build/index.js', tsx = 'node_modules/tsx/dist/cli.mjs', next = 'node_modules/next/dist/bin/next';
   const [action, ...reste] = process.argv.slice(2);
 
+  // L'application n'est visible que sur cet ordinateur. Pour l'ouvrir au réseau : npm run dev -- -H 0.0.0.0
+  const adresse = reste.some((r) => r === '-H' || r === '--hostname') ? [] : ['-H', '127.0.0.1'];
+
   const etapes: string[][] = {
-    dev: [[prisma, 'generate'], [prisma, 'migrate', 'deploy'], ...(base ? [[tsx, 'scripts/donnees-exemple.ts']] : []), [next, 'dev', ...reste]],
-    demo: [[prisma, 'migrate', 'deploy'], ...(base ? [[tsx, 'scripts/donnees-exemple.ts']] : []), [next, 'start', ...reste]],
+    dev: [[prisma, 'generate'], [prisma, 'migrate', 'deploy'], ...(base ? [[tsx, 'scripts/donnees-exemple.ts']] : []), [next, 'dev', ...adresse, ...reste]],
+    demo: [[prisma, 'migrate', 'deploy'], ...(base ? [[tsx, 'scripts/donnees-exemple.ts']] : []), [next, 'start', ...adresse, ...reste]],
     migration: [[prisma, 'migrate', 'dev', '--name', reste[0] ?? 'changement']],
     donnees: [[prisma, 'studio', ...reste]]
   }[action ?? ''] ?? [];

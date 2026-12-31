@@ -27,6 +27,8 @@ Ouvrez ensuite http://localhost:3000. La première fois, des données provisoire
 | `magasin` | Stock, livraisons, remises, inventaires |
 | `menuisier1`, `menuisier2` | Leurs propres travaux |
 
+L'application ne s'ouvre que depuis cet ordinateur. Pour l'essayer aussi depuis un téléphone sur le même Wi-Fi, changez d'abord les mots de passe, puis lancez `npm run dev -- -H 0.0.0.0`.
+
 Vos données restent dans le dossier `donnees/`, sur cet ordinateur seulement. Pour repartir de zéro, arrêtez l'application et effacez ce dossier.
 
 ## Remplacer les informations provisoires
