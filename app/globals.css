@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@font-face { font-family: Figtree; src: url(./fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+
+/* Les couleurs de l'application : changez-les ici, elles changent partout. */
+@theme {
+  --font-sans: Figtree, system-ui, sans-serif;
+  --color-vert: #0b4d22;
+  --color-vert-vif: #0a6b2c;
+  --color-vert-clair: #e5f0e7;
+  --color-or: #d9a531;
+  --color-or-clair: #fbf0d3;
+  --color-or-texte: #744f06;
+  --color-lin: #f7f4ed;
+  --color-trait: #ddd6c8;
+  --color-encre: #1c241d;
+  --color-gris: #59605a;
+  --color-rouge: #a3261b;
+  --color-rouge-clair: #fbe9e6;
+  --color-bleu: #1d4f7a;
+  --color-bleu-clair: #e4eef7;
+}
+
+@layer base {
+  * { min-width: 0; }
+  body { @apply bg-white text-encre antialiased; }
+  h1 { @apply text-2xl font-semibold tracking-tight text-balance; }
+  h2 { @apply text-lg font-semibold; }
+  button:not(:disabled), summary, select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-or); outline-offset: 2px; }
+}
+
+@layer components {
+  .champ { @apply block w-full min-h-11 rounded-md border border-[#918b7d] bg-white px-3 py-2; }
+  .bouton { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-vert bg-vert px-4 py-2 font-semibold text-white hover:bg-vert-vif disabled:opacity-60; }
+  .bouton-2 { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[#918b7d] bg-white px-4 py-2 font-semibold text-encre hover:bg-lin disabled:opacity-60; }
+  .bouton-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-rouge bg-white px-4 py-2 font-semibold text-rouge hover:bg-rouge-clair disabled:opacity-60; }
+  .carte { @apply rounded-lg border border-trait bg-white p-4 sm:p-5; }
+  .lien { @apply font-semibold text-vert underline decoration-trait underline-offset-4 hover:decoration-vert; }
+  .etiquette { @apply inline-block rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap; }
+  .tableau { @apply w-full border-collapse text-left; }
+  .tableau th { @apply border-b border-trait px-3 py-2 text-sm font-semibold text-gris whitespace-nowrap; }
+  .tableau td { @apply border-b border-trait px-3 py-2.5 align-middle; }
+  .tableau tbody tr:last-child td { @apply border-b-0; }
+  .tableau .n { @apply text-right tabular-nums; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { font-size: 11pt; print-color-adjust: exact; }
+  .carte { border: 0; padding: 0; }
+}

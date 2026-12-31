@@ -1,0 +1,337 @@
+// Les modèles de données de l'application.
+// Après un changement ici : npm run migration -- nom_du_changement
+
+generator client {
+  provider = "prisma-client"
+  output   = "./client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Personnes et connexion ----------
+
+enum Role {
+  ADMINISTRATEUR
+  BUREAU
+  MAGASINIER
+  MENUISIER
+}
+
+model Utilisateur {
+  id            String   @id
+  nom           String
+  identifiant   String   @unique
+  telephone     String?
+  role          Role     @default(MENUISIER)
+  /// Autorisations cochées pour cette personne (voir reglages/droits.ts)
+  droits        String[]
+  actif         Boolean  @default(true)
+  /// Adresse technique demandée par Better Auth, jamais affichée
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions          Session[]
+  comptes           Compte[]
+  commandes         Commande[]        @relation("menuisierCommande")
+  commandesSaisies  Commande[]        @relation("auteurCommande")
+  avancements       SuiviAvancement[]
+  demandes          Demande[]         @relation("menuisierDemande")
+  demandesSaisies   Demande[]         @relation("auteurDemande")
+  mouvements        Mouvement[]
+  entrees           Entree[]
+  inventaires       Inventaire[]
+}
+
+model Session {
+  id        String      @id
+  token     String      @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      Utilisateur @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([userId])
+}
+
+model Compte {
+  id                    String      @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  Utilisateur @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+/// Compte les essais de connexion, pour bloquer ceux qui devinent les mots de passe
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
+
+// ---------- Entreprise ----------
+
+/// Une seule ligne (id = 1), modifiable dans l'écran Réglages
+model Entreprise {
+  id        Int     @id @default(1)
+  nom       String
+  activite  String?
+  telephone String?
+  adresse   String?
+  logo      Bytes?
+  logoType  String?
+  logoLe    DateTime?
+}
+
+// ---------- Magasin ----------
+
+model Categorie {
+  id       Int       @id @default(autoincrement())
+  nom      String    @unique
+  archive  Boolean   @default(false)
+  articles Article[]
+}
+
+model Article {
+  id          Int       @id @default(autoincrement())
+  reference   String    @unique
+  nom         String
+  categorieId Int
+  categorie   Categorie @relation(fields: [categorieId], references: [id])
+  unite       String
+  /// Ne change que par services/stock.ts
+  stock       Decimal   @default(0) @db.Decimal(12, 2)
+  seuil       Decimal   @default(0) @db.Decimal(12, 2)
+  prixAchat   Int?
+  archive     Boolean   @default(false)
+  photo       Bytes?
+  photoType   String?
+  photoLe     DateTime?
+  creeLe      DateTime  @default(now())
+
+  mouvements        Mouvement[]
+  lignesDemande     LigneDemande[]
+  lignesEntree      LigneEntree[]
+  lignesInventaire  LigneInventaire[]
+
+  @@index([categorieId])
+}
+
+model Fournisseur {
+  id        Int      @id @default(autoincrement())
+  nom       String   @unique
+  telephone String?
+  adresse   String?
+  archive   Boolean  @default(false)
+  entrees   Entree[]
+}
+
+model Entree {
+  id            Int           @id @default(autoincrement())
+  fournisseurId Int?
+  fournisseur   Fournisseur?  @relation(fields: [fournisseurId], references: [id])
+  note          String?
+  auteurId      String
+  auteur        Utilisateur   @relation(fields: [auteurId], references: [id])
+  creeLe        DateTime      @default(now())
+  lignes        LigneEntree[]
+  mouvements    Mouvement[]
+
+  @@index([creeLe])
+}
+
+model LigneEntree {
+  id           Int     @id @default(autoincrement())
+  entreeId     Int
+  entree       Entree  @relation(fields: [entreeId], references: [id])
+  articleId    Int
+  article      Article @relation(fields: [articleId], references: [id])
+  quantite     Decimal @db.Decimal(12, 2)
+  prixUnitaire Int?
+
+  @@unique([entreeId, articleId])
+}
+
+enum TypeMouvement {
+  ENTREE
+  REMISE
+  RETOUR
+  CASSE
+  CORRECTION
+  INVENTAIRE
+}
+
+/// Le journal du stock : on ajoute des lignes, on n'en modifie jamais
+model Mouvement {
+  id           Int           @id @default(autoincrement())
+  articleId    Int
+  article      Article       @relation(fields: [articleId], references: [id])
+  type         TypeMouvement
+  /// Positif quand le stock monte, négatif quand il baisse
+  quantite     Decimal       @db.Decimal(12, 2)
+  stockApres   Decimal       @db.Decimal(12, 2)
+  motif        String?
+  auteurId     String
+  auteur       Utilisateur   @relation(fields: [auteurId], references: [id])
+  creeLe       DateTime      @default(now())
+  entreeId     Int?
+  entree       Entree?       @relation(fields: [entreeId], references: [id])
+  demandeId    Int?
+  demande      Demande?      @relation(fields: [demandeId], references: [id])
+  inventaireId Int?
+  inventaire   Inventaire?   @relation(fields: [inventaireId], references: [id])
+
+  @@index([articleId, creeLe])
+  @@index([creeLe])
+  @@index([demandeId])
+}
+
+// ---------- Atelier ----------
+
+enum Avancement {
+  A_FAIRE
+  EN_COURS
+  TERMINE
+  LIVRE
+  ANNULE
+}
+
+model Commande {
+  id          Int               @id @default(autoincrement())
+  client      String
+  telephone   String?
+  meuble      String
+  description String?
+  datePrevue  DateTime?         @db.Date
+  avancement  Avancement        @default(A_FAIRE)
+  menuisierId String?
+  menuisier   Utilisateur?      @relation("menuisierCommande", fields: [menuisierId], references: [id])
+  auteurId    String
+  auteur      Utilisateur       @relation("auteurCommande", fields: [auteurId], references: [id])
+  creeLe      DateTime          @default(now())
+  demandes    Demande[]
+  suivis      SuiviAvancement[]
+
+  @@index([menuisierId, avancement])
+}
+
+/// Chaque changement d'avancement, avec son auteur
+model SuiviAvancement {
+  id         Int         @id @default(autoincrement())
+  commandeId Int
+  commande   Commande    @relation(fields: [commandeId], references: [id])
+  avancement Avancement
+  note       String?
+  auteurId   String
+  auteur     Utilisateur @relation(fields: [auteurId], references: [id])
+  creeLe     DateTime    @default(now())
+
+  @@index([commandeId])
+}
+
+enum EtatDemande {
+  EN_ATTENTE
+  PARTIELLE
+  REMISE
+  ANNULEE
+}
+
+model Demande {
+  id          Int            @id @default(autoincrement())
+  menuisierId String
+  menuisier   Utilisateur    @relation("menuisierDemande", fields: [menuisierId], references: [id])
+  commandeId  Int?
+  commande    Commande?      @relation(fields: [commandeId], references: [id])
+  etat        EtatDemande    @default(EN_ATTENTE)
+  note        String?
+  auteurId    String
+  auteur      Utilisateur    @relation("auteurDemande", fields: [auteurId], references: [id])
+  creeLe      DateTime       @default(now())
+  /// Augmente à chaque modification, pour repérer une fiche imprimée devenue ancienne
+  version     Int            @default(1)
+  lignes      LigneDemande[]
+  mouvements  Mouvement[]
+
+  @@index([etat])
+  @@index([menuisierId])
+}
+
+model LigneDemande {
+  id        Int     @id @default(autoincrement())
+  demandeId Int
+  demande   Demande @relation(fields: [demandeId], references: [id])
+  articleId Int
+  article   Article @relation(fields: [articleId], references: [id])
+  /// Quantité demandée
+  quantite  Decimal @db.Decimal(12, 2)
+  /// Quantité déjà remise par le magasinier
+  remis     Decimal @default(0) @db.Decimal(12, 2)
+  /// Quantité remise puis revenue au magasin
+  rendu     Decimal @default(0) @db.Decimal(12, 2)
+
+  @@unique([demandeId, articleId])
+  @@index([articleId])
+}
+
+// ---------- Inventaire ----------
+
+enum EtatInventaire {
+  OUVERT
+  VALIDE
+  ANNULE
+}
+
+model Inventaire {
+  id         Int               @id @default(autoincrement())
+  titre      String
+  etat       EtatInventaire    @default(OUVERT)
+  auteurId   String
+  auteur     Utilisateur       @relation(fields: [auteurId], references: [id])
+  creeLe     DateTime          @default(now())
+  valideLe   DateTime?
+  lignes     LigneInventaire[]
+  mouvements Mouvement[]
+}
+
+model LigneInventaire {
+  id           Int        @id @default(autoincrement())
+  inventaireId Int
+  inventaire   Inventaire @relation(fields: [inventaireId], references: [id])
+  articleId    Int
+  article      Article    @relation(fields: [articleId], references: [id])
+  /// Stock de l'application au moment du comptage
+  prevu        Decimal    @db.Decimal(12, 2)
+  compte       Decimal?   @db.Decimal(12, 2)
+
+  @@unique([inventaireId, articleId])
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Gestion de stock",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24",
+  "postCreateCommand": "npm ci",
+  "forwardPorts": [3000]
+}

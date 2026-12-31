@@ -1,0 +1,48 @@
+{
+  "name": "gestion-stock-menuiserie",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "tsx scripts/avec-base.ts dev",
+    "demo": "tsx scripts/avec-base.ts demo",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "migrer": "prisma migrate deploy",
+    "migration": "tsx scripts/avec-base.ts migration",
+    "donnees": "tsx scripts/avec-base.ts donnees",
+    "creer-admin": "tsx scripts/creer-admin.ts",
+    "verifier": "prisma generate && eslint . && next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "essais": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "prisma": "^7.10.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "better-auth": "^1.7.32",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "type": "module"
+}
