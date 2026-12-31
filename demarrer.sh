@@ -2,8 +2,8 @@
 # Installe ce qui manque, démarre l'application et l'ouvre dans le navigateur (Linux et Mac).
 set -e
 cd "$(dirname "$0")"
-if ! command -v node >/dev/null || ! node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 18) ? 0 : 1)'; then
-  echo "Il faut Node.js 22.18 ou plus récent : https://nodejs.org"
+if ! command -v node >/dev/null || ! node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 20 || (a === 20 && b >= 19) ? 0 : 1)'; then
+  echo "Il faut Node.js 20.19 ou plus récent (24 conseillé) : https://nodejs.org"
   exit 1
 fi
 # Réinstalle seulement si la liste des outils a changé.

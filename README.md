@@ -8,7 +8,7 @@ L'application suit les articles du magasin, de la livraison jusqu'au meuble : le
 
 ## Ouvrir l'application sur un ordinateur
 
-Il faut [Git](https://git-scm.com) et [Node.js](https://nodejs.org) 24. Il n'y a pas de base de données à installer : elle démarre toute seule.
+Il faut [Git](https://git-scm.com) et [Node.js](https://nodejs.org), version 24 conseillée (20.19 au minimum, et 22 pour `npm test`). Il n'y a pas de base de données à installer : elle démarre toute seule.
 
 ```bash
 git clone https://github.com/msoumaila325-gif/gestion-stock-menuiserie.git
