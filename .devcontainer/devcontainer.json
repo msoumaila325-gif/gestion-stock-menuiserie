@@ -2,5 +2,7 @@
   "name": "Gestion de stock",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:24",
   "postCreateCommand": "npm ci",
-  "forwardPorts": [3000]
+  "postAttachCommand": "npm run dev",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Application", "onAutoForward": "openBrowser" } }
 }

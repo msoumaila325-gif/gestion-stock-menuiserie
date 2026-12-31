@@ -2,6 +2,10 @@
 
 L'application suit les articles du magasin, de la livraison jusqu'au meuble : le bureau enregistre la demande du menuisier et imprime sa fiche, le magasinier remet les articles, et le stock baisse à ce moment-là.
 
+## Essayer sans rien installer
+
+[Ouvrir dans GitHub Codespaces](https://codespaces.new/msoumaila325-gif/gestion-stock-menuiserie). GitHub prépare tout, puis l'application s'ouvre dans le navigateur. La première fois, comptez quelques minutes.
+
 ## Ouvrir l'application sur un ordinateur
 
 Il faut [Git](https://git-scm.com) et [Node.js](https://nodejs.org) 24. Il n'y a pas de base de données à installer : elle démarre toute seule.
@@ -9,11 +13,12 @@ Il faut [Git](https://git-scm.com) et [Node.js](https://nodejs.org) 24. Il n'y a
 ```bash
 git clone https://github.com/msoumaila325-gif/gestion-stock-menuiserie.git
 cd gestion-stock-menuiserie
-npm ci
-npm run dev
+./demarrer.sh
 ```
 
-Ouvrez ensuite http://localhost:3000. La première fois, des données provisoires sont ajoutées avec ces comptes. Le mot de passe est `atelier2026` pour tous.
+Ce fichier installe ce qui manque et ouvre l'application. Sous Windows, lancez plutôt `npm ci`, puis `npm run dev`.
+
+Ouvrez ensuite http://localhost:3000. La première fois, des données provisoires sont ajoutées avec ces comptes. Le mot de passe est `atelier2026` pour tous : il est public et ne sert qu'aux essais.
 
 | Identifiant | Rôle |
 | --- | --- |

@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // L'aperçu de GitHub Codespaces, seulement pendant le développement
+  allowedDevOrigins: ['*.app.github.dev'],
   async headers() {
     return [{
       source: '/:path*',
