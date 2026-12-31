@@ -22,7 +22,7 @@ export default async function Page() {
       </Formulaire>
       <Tableau lignes={inventaires.length} vide="Aucun inventaire.">
         <thead><tr><th>Numéro</th><th>Titre</th><th className="n">Articles</th><th>État</th><th>Commencé</th><th>Par</th></tr></thead>
-        <tbody>{inventaires.map((i) => <tr key={i.id} className="hover:bg-lin"><td><Link className="lien" href={`/inventaires/${i.id}`}>{numeroInventaire(i.id)}</Link></td><td className="font-medium">{i.titre}</td><td className="n">{i._count.lignes}</td><td><EtatI etat={i.etat} /></td><td className="whitespace-nowrap">{dateHeure(i.creeLe)}</td><td>{i.auteur.nom}</td></tr>)}</tbody>
+        <tbody>{inventaires.map((i) => <tr key={i.id} className="hover:bg-fond"><td><Link className="lien" href={`/inventaires/${i.id}`}>{numeroInventaire(i.id)}</Link></td><td className="font-medium">{i.titre}</td><td className="n">{i._count.lignes}</td><td><EtatI etat={i.etat} /></td><td className="whitespace-nowrap">{dateHeure(i.creeLe)}</td><td>{i.auteur.nom}</td></tr>)}</tbody>
       </Tableau>
     </>
   );

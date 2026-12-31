@@ -32,7 +32,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           {travaux.map((c) => (
             <li key={c.id} className="carte">
               <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-                <div><Titre c={c} /><p className="text-gris">{numeroCommande(c.id)} · {c.client}{c.datePrevue && <span className={c.datePrevue < auj ? 'font-semibold text-rouge' : ''}> · {c.datePrevue < auj ? 'en retard, prévu le' : 'pour le'} {jour(c.datePrevue)}</span>}</p>{c.suivis[0]?.note && <p className="mt-1">Dernière note : {c.suivis[0].note}</p>}</div>
+                <div><Titre c={c} /><p className="text-gris">{numeroCommande(c.id)} · {c.client}{c.datePrevue && <span className={c.datePrevue < auj ? 'font-semibold text-danger' : ''}> · {c.datePrevue < auj ? 'en retard, prévu le' : 'pour le'} {jour(c.datePrevue)}</span>}</p>{c.suivis[0]?.note && <p className="mt-1">Dernière note : {c.suivis[0].note}</p>}</div>
                 <EtatC etat={c.avancement} />
               </div>
               {(moi || gerer) && <Avancement id={c.id} actuel={c.avancement} bureau={gerer} />}
@@ -43,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </section>
       <div className="grid gap-8 lg:grid-cols-2">
         <section><h2 className="mb-3">Demandes de matériel</h2>
-          <ul className="divide-y divide-trait border-y border-trait">
+          <ul className="liste">
             {demandes.map((d) => <li key={d.id} className="flex items-center justify-between gap-3 py-2.5"><span>{moi || peut(personne, 'demandes.voir') ? <Link className="lien" href={`/demandes/${d.id}`}>{numeroDemande(d.id)}</Link> : numeroDemande(d.id)} <span className="block text-sm text-gris">{d.commande?.meuble ?? 'Sans commande'} · {dateHeure(d.creeLe)}</span></span><EtatD etat={d.etat} /></li>)}
             {!demandes.length && <li className="py-4 text-gris">Aucune demande.</li>}
           </ul>
@@ -52,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <Tableau lignes={materiel.length} vide="Aucun article reçu."><thead><tr><th>Article</th><th className="n">Reçu</th><th className="n">Rendu</th></tr></thead><tbody>{materiel.map((x) => <tr key={x.id}><td className="font-medium">{x.nom}</td><td className="n">{quantite(x.remis, x.unite)}</td><td className="n">{x.rendu ? nombre(x.rendu) : ''}</td></tr>)}</tbody></Tableau>
         </section>
         <section className="lg:col-span-2"><h2 className="mb-3">Meubles terminés</h2>
-          <ul className="divide-y divide-trait border-y border-trait">{faits.map((c) => <li key={c.id} className="flex items-center justify-between gap-3 py-2.5"><span><Titre c={c} /><span className="block text-sm text-gris">{numeroCommande(c.id)} · {c.client}</span></span><EtatC etat={c.avancement} /></li>)}{!faits.length && <li className="py-4 text-gris">Aucun meuble terminé.</li>}</ul>
+          <ul className="liste">{faits.map((c) => <li key={c.id} className="flex items-center justify-between gap-3 py-2.5"><span><Titre c={c} /><span className="block text-sm text-gris">{numeroCommande(c.id)} · {c.client}</span></span><EtatC etat={c.avancement} /></li>)}{!faits.length && <li className="py-4 text-gris">Aucun meuble terminé.</li>}</ul>
         </section>
       </div>
     </>

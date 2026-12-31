@@ -13,7 +13,7 @@ export function BoutonAction({ adresse, methode, corps, apres, className = 'bout
   const { envoyer, erreur, enCours } = useEnvoi();
   const boite = useRef<HTMLDialogElement>(null);
   const agir = async () => { if (await envoyer(adresse, methode, corps, apres)) boite.current?.close(); };
-  const message = erreur && <p role="alert" className="mt-2 rounded-md bg-rouge-clair px-3 py-2 font-medium text-rouge">{erreur}</p>;
+  const message = erreur && <p role="alert" className="mt-2 rounded-md bg-danger-clair px-3 py-2 font-medium text-danger">{erreur}</p>;
   return (
     <>
       <button type="button" className={className} disabled={enCours} onClick={() => (question ? boite.current?.showModal() : agir())}>{children}</button>

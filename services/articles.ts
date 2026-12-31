@@ -35,7 +35,7 @@ export type ArticleListe = Awaited<ReturnType<typeof listerArticles>>[number];
 /** La liste courte utilisée pour choisir un article dans un formulaire */
 export async function choixArticles(sauf?: number) {
   const [articles, demandes] = await Promise.all([
-    base.article.findMany({ where: { archive: false }, select: { id: true, nom: true, reference: true, unite: true, stock: true }, orderBy: { nom: 'asc' } }),
+    base.article.findMany({ where: { archive: false }, select: { id: true, nom: true, reference: true, unite: true, stock: true, photoLe: true, categorie: { select: { nom: true } } }, orderBy: { nom: 'asc' } }),
     dejaDemandees(sauf)
   ]);
   return articles.map((a) => ({ ...a, stock: a.stock.toNumber(), demande: demandes.get(a.id) ?? 0 }));

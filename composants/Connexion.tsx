@@ -29,7 +29,7 @@ export function FormulaireConnexion() {
 }
 
 export function Deconnexion() {
-  return <button type="button" className="mt-1 min-h-10 rounded-md px-3 text-left font-medium text-gris hover:text-rouge" onClick={async () => { await appeler('sign-out').catch(() => null); location.assign('/connexion'); }}>Se déconnecter</button>;
+  return <button type="button" className="mt-1 min-h-10 w-full rounded-lg px-3 text-left font-medium text-nuit-texte hover:bg-nuit-2 hover:text-white" onClick={async () => { await appeler('sign-out').catch(() => null); location.assign('/connexion'); }}>Se déconnecter</button>;
 }
 
 export function ChangerMotDePasse() {
@@ -48,7 +48,7 @@ export function ChangerMotDePasse() {
     formulaire.reset(); setFait(true);
   }
   return (
-    <form onSubmit={valider} className="grid max-w-md gap-4">
+    <form onSubmit={valider} className="carte grid max-w-md gap-4">
       <Champ nom="Mot de passe actuel"><input name="actuel" type="password" className="champ" required autoComplete="current-password" /></Champ>
       <Champ nom="Nouveau mot de passe" aide="8 caractères au minimum."><input name="nouveau" type="password" className="champ" required minLength={8} maxLength={128} autoComplete="new-password" /></Champ>
       <Champ nom="Nouveau mot de passe, encore une fois"><input name="encore" type="password" className="champ" required minLength={8} maxLength={128} autoComplete="new-password" /></Champ>

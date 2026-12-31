@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { BoutonAction } from '@/composants/BoutonAction';
 import { ChampsArticle } from '@/composants/ChampsArticle';
 import { ChoixPhoto } from '@/composants/ChoixPhoto';
-import { Entete, Etiquette, Vignette } from '@/composants/Elements';
+import { Entete, EtatA, Jauge, Vignette } from '@/composants/Elements';
 import { Formulaire } from '@/composants/Formulaire';
 import { ListeMouvements } from '@/composants/ListeMouvements';
 import { base } from '@/lib/base';
@@ -21,7 +21,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (!article) notFound();
   const gerer = peut(personne, 'articles.gerer'), prixVisible = peut(personne, 'prix.voir');
   const [demandes, mouvements, categories] = await Promise.all([dejaDemandees(), listerMouvements({ articleId: String(id) }, 20), gerer ? base.categorie.findMany({ orderBy: { nom: 'asc' } }) : []]);
-  const demande = demandes.get(article.id) ?? 0, bas = article.stock.lte(article.seuil);
+  const demande = demandes.get(article.id) ?? 0;
+  const etat = { stock: article.stock.toNumber(), seuil: article.seuil.toNumber(), demande };
 
   return (
     <>
@@ -31,15 +32,18 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           ? <BoutonAction adresse={`/api/articles/${article.id}`} methode="PATCH" corps={{ archive: false }}>Remettre dans la liste</BoutonAction>
           : <BoutonAction adresse={`/api/articles/${article.id}`} methode="PATCH" corps={{ archive: true }} className="bouton-danger" question={`Retirer « ${article.nom} » de la liste ? Son historique reste gardé, et vous pourrez le remettre.`} oui="Retirer l'article">Retirer</BoutonAction>)}
       </Entete>
-      {article.archive && <p className="mb-6 rounded-md bg-or-clair px-4 py-3 font-medium text-or-texte">Cet article est retiré : il n&apos;est plus proposé dans les demandes et les livraisons.</p>}
-      <div className="mb-8 flex flex-wrap items-center gap-x-10 gap-y-5">
+      {article.archive && <p className="mb-6 rounded-md bg-attente-clair px-4 py-3 font-medium text-attente">Cet article est retiré : il n&apos;est plus proposé dans les demandes et les livraisons.</p>}
+      <div className="carte mb-8 grid gap-6 md:grid-cols-[auto_1fr] md:items-center md:gap-10">
         {gerer ? <ChoixPhoto adresse={`/api/articles/${article.id}/photo`} existe={!!article.photoLe} nom="la photo"><Vignette article={article} taille={112} /></ChoixPhoto> : <Vignette article={article} taille={112} />}
+        <div>
+          <p className="flex flex-wrap items-center gap-3"><span className="text-3xl font-bold tracking-tight">{quantite(article.stock, article.unite)}</span> <span className="text-gris">en stock</span> <EtatA a={etat} /></p>
+          <Jauge a={etat} className="mt-4 mb-5" />
         <dl className="flex flex-wrap gap-x-10 gap-y-3">
-          <div><dt className="text-gris">En stock</dt><dd className={`text-2xl font-semibold ${bas ? 'text-rouge' : ''}`}>{quantite(article.stock, article.unite)}</dd>{bas && <Etiquette ton="danger">À racheter</Etiquette>}</div>
-          <div><dt className="text-gris">Déjà demandé</dt><dd className="text-2xl font-semibold">{nombre(demande)}</dd></div>
-          <div><dt className="text-gris">Seuil d&apos;alerte</dt><dd className="text-2xl font-semibold">{nombre(article.seuil)}</dd></div>
-          {prixVisible && article.prixAchat != null && <div><dt className="text-gris">Prix d&apos;achat</dt><dd className="text-2xl font-semibold">{prix(article.prixAchat)}</dd></div>}
+          <div><dt className="text-sm text-gris">Déjà demandé</dt><dd className="text-lg font-semibold">{nombre(demande)}</dd></div>
+          <div><dt className="text-sm text-gris">Seuil d&apos;alerte</dt><dd className="text-lg font-semibold">{nombre(article.seuil)}</dd></div>
+          {prixVisible && article.prixAchat != null && <div><dt className="text-sm text-gris">Prix d&apos;achat</dt><dd className="text-lg font-semibold">{prix(article.prixAchat)}</dd></div>}
         </dl>
+        </div>
       </div>
       {gerer && (
         <details className="carte mb-8"><summary className="font-semibold">Modifier l&apos;article</summary>

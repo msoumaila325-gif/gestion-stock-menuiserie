@@ -14,7 +14,7 @@ export default async function Page() {
   return (
     <>
       <Entete titre="Nouvel article" retour={{ href: '/articles', nom: 'Articles' }} />
-      <Formulaire adresse="/api/articles" bouton="Ajouter l'article" apres="/articles/:id" className="grid max-w-3xl gap-6">
+      <Formulaire adresse="/api/articles" bouton="Ajouter l'article" apres="/articles/:id" className="carte grid max-w-3xl gap-6">
         <ChampsArticle categories={categories} avecPrix={peut(personne, 'prix.voir')} avecStock={peut(personne, 'stock.corriger')} />
       </Formulaire>
     </>

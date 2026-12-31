@@ -26,7 +26,7 @@ export function Droits({ role: r = 'MENUISIER', droits: d = [] }: { role?: Role;
             <div className="grid gap-x-6 sm:grid-cols-2">
               {LISTE_DROITS.map((x) => (
                 <label key={x} className="flex min-h-10 items-center gap-3">
-                  <input type="checkbox" name="droits" value={x} checked={droits.includes(x)} onChange={() => basculer(x)} className="size-5 shrink-0 accent-vert" />{DROITS[x]}
+                  <input type="checkbox" name="droits" value={x} checked={droits.includes(x)} onChange={() => basculer(x)} className="size-5 shrink-0 accent-marque" />{DROITS[x]}
                 </label>
               ))}
             </div>

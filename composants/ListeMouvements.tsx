@@ -14,7 +14,7 @@ export function ListeMouvements({ mouvements, sansArticle }: { mouvements: Await
             <td className="whitespace-nowrap text-gris">{dateHeure(m.creeLe)}</td>
             {!sansArticle && <td className="font-medium">{m.article.nom}</td>}
             <td>{TYPES_MOUVEMENT[m.type]}{m.motif && <span className="block text-sm text-gris">{m.motif}</span>}</td>
-            <td className={`n font-semibold ${m.quantite.isNegative() ? 'text-rouge' : 'text-vert'}`}>{signe(m.quantite)}</td>
+            <td className={`n font-semibold ${m.quantite.isNegative() ? 'text-danger' : 'text-bon'}`}>{signe(m.quantite)}</td>
             <td className="n">{nombre(m.stockApres)}</td>
             <td>{m.demande ? <><Link className="lien" href={`/demandes/${m.demande.id}`}>{numeroDemande(m.demande.id)}</Link> {m.demande.menuisier.nom}{m.demande.commande && <span className="block text-sm text-gris">{m.demande.commande.meuble}</span>}</> : m.entreeId ? numeroEntree(m.entreeId) : ''}</td>
             <td>{m.auteur.nom}</td>

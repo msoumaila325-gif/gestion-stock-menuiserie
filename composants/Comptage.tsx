@@ -1,9 +1,8 @@
 'use client';
 import { useState } from 'react';
-import { quantite as ecrire, signe } from '@/lib/format';
+import { lireQuantite, quantite as ecrire, signe } from '@/lib/format';
 import { useEnvoi } from './envoi';
 import { Bas } from './Formulaire';
-import { lireQuantite } from './ListeArticles';
 
 type Ligne = { id: number; nom: string; reference: string; unite: string; prevu: number; compte: number | null };
 
@@ -22,7 +21,7 @@ export function Comptage({ id, lignes }: { id: number; lignes: Ligne[] }) {
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); enregistrer(false); }} className="grid gap-4">
-      <div className="overflow-x-auto rounded-lg border border-trait">
+      <div className="cadre-tableau">
         <table className="tableau">
           <thead><tr><th>Article</th><th className="n">Prévu</th><th>Compté</th><th className="n">Écart</th></tr></thead>
           <tbody>
@@ -33,7 +32,7 @@ export function Comptage({ id, lignes }: { id: number; lignes: Ligne[] }) {
                   <td><span className="font-medium">{l.nom}</span> <span className="text-sm text-gris max-sm:hidden">{l.reference}</span></td>
                   <td className="n whitespace-nowrap">{ecrire(l.prevu, l.unite)}</td>
                   <td><input className="champ w-24" inputMode="decimal" aria-label={`Compté : ${l.nom}`} value={valeurs[l.id]} onChange={(e) => { setFait(false); setValeurs({ ...valeurs, [l.id]: e.target.value }); }} /></td>
-                  <td className={`n font-semibold ${ecart ? 'text-rouge' : 'text-gris'}`}>{ecart === null ? '' : signe(ecart)}</td>
+                  <td className={`n font-semibold ${ecart ? 'text-danger' : 'text-gris'}`}>{ecart === null ? '' : signe(ecart)}</td>
                 </tr>
               );
             })}

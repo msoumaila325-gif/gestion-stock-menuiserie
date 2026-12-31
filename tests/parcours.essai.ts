@@ -93,6 +93,10 @@ test('le menuisier suit ses travaux et ne voit rien d’autre', async ({ browser
   await expect(page.getByText('Dernière note : Bois choisi')).toBeVisible();
   for (const adresse of ['/articles', '/utilisateurs', '/mouvements', '/demandes/2', '/commandes/2'])
     { await page.goto(adresse); await expect(page.getByRole('heading', { name: 'Page introuvable' })).toBeVisible(); }
+  // La recherche ne montre que ses propres travaux.
+  await page.goto('/recherche?recherche=Client exemple');
+  await expect(page.getByRole('link', { name: /Lit 2 places/ }).first()).toBeVisible();
+  await expect(page.getByText('2 fauteuils')).toHaveCount(0);
   const appels = await page.evaluate(async () => {
     const envoyer = (u: string, m: string, c?: object) => fetch(u, { method: m, headers: { 'Content-Type': 'application/json' }, body: c && JSON.stringify(c) }).then((r) => r.status);
     return [await envoyer('/api/articles', 'GET'), await envoyer('/api/demandes/3/remise', 'POST', { version: 1, lignes: [] }), await envoyer('/api/utilisateurs', 'POST', {}),
@@ -134,7 +138,7 @@ test('l’export Excel et toutes les pages sur un téléphone', async ({ browser
   const csv = await page.evaluate(() => fetch('/api/rapports/mouvements').then((r) => r.text()));
   expect(csv).toContain('Pot renversé'); expect(csv).toContain(';-0,5;');
   await page.setViewportSize({ width: 375, height: 740 });
-  for (const adresse of ['/', '/articles', '/articles/1', '/articles/nouveau', '/categories', '/fournisseurs', '/entrees', '/entrees/1', '/entrees/nouvelle', '/corrections', '/inventaires', '/inventaires/1', '/demandes', '/demandes/1', '/demandes/3', '/demandes/3/modifier', '/demandes/3/fiche', '/demandes/nouvelle?commande=1', '/magasin', '/commandes', '/commandes/1', '/commandes/nouvelle', '/personnel', '/mouvements', '/utilisateurs', '/utilisateurs/nouveau', '/reglages', '/mon-compte']) {
+  for (const adresse of ['/', '/articles', '/articles/1', '/articles/nouveau', '/categories', '/fournisseurs', '/entrees', '/entrees/1', '/entrees/nouvelle', '/corrections', '/inventaires', '/inventaires/1', '/demandes', '/demandes/1', '/demandes/3', '/demandes/3/modifier', '/demandes/3/fiche', '/demandes/nouvelle?commande=1', '/magasin', '/commandes', '/commandes/1', '/commandes/nouvelle', '/personnel', '/mouvements', '/recherche?recherche=lit', '/articles?vue=photos', '/commandes?vue=colonnes', '/utilisateurs', '/utilisateurs/nouveau', '/reglages', '/mon-compte']) {
     const r = await page.goto(adresse);
     expect(r!.status(), adresse).toBe(200);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${adresse} dépasse l'écran`).toBeLessThanOrEqual(0);

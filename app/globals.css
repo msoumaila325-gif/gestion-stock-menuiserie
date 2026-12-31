@@ -5,48 +5,74 @@
 /* Les couleurs de l'application : changez-les ici, elles changent partout. */
 @theme {
   --font-sans: Figtree, system-ui, sans-serif;
-  --color-vert: #0b4d22;
-  --color-vert-vif: #0a6b2c;
-  --color-vert-clair: #e5f0e7;
-  --color-or: #d9a531;
-  --color-or-clair: #fbf0d3;
-  --color-or-texte: #744f06;
-  --color-lin: #f7f4ed;
-  --color-trait: #ddd6c8;
-  --color-encre: #1c241d;
-  --color-gris: #59605a;
-  --color-rouge: #a3261b;
-  --color-rouge-clair: #fbe9e6;
-  --color-bleu: #1d4f7a;
-  --color-bleu-clair: #e4eef7;
+  /* Les boutons, les liens et la page ouverte */
+  --color-marque: #2347d9;
+  --color-marque-fonce: #1a37ad;
+  --color-marque-clair: #e9eefd;
+  /* Le menu de gauche */
+  --color-nuit: #131c33;
+  --color-nuit-2: #243152;
+  --color-nuit-texte: #bac5dc;
+  /* L'état du stock et des demandes : bon, attention, problème */
+  --color-bon: #12693f;
+  --color-bon-vif: #1f9d61;
+  --color-bon-clair: #def4e7;
+  --color-attente: #7d4500;
+  --color-attente-vif: #f0a324;
+  --color-attente-clair: #fdedcb;
+  --color-danger: #b3261e;
+  --color-danger-vif: #dc4438;
+  --color-danger-clair: #fde7e5;
+  /* Les fonds, les traits et les textes */
+  --color-fond: #f3f5f9;
+  --color-trait: #dfe4ec;
+  --color-bord: #858fa3;
+  --color-encre: #151c2c;
+  --color-gris: #556075;
 }
 
 @layer base {
   * { min-width: 0; }
-  body { @apply bg-white text-encre antialiased; }
-  h1 { @apply text-2xl font-semibold tracking-tight text-balance; }
+  html { scrollbar-color: #b3bccb transparent; accent-color: var(--color-marque); }
+  body { @apply bg-fond text-encre antialiased print:bg-white; }
+  h1 { @apply text-2xl font-bold tracking-tight text-balance sm:text-[1.75rem] sm:leading-9; }
   h2 { @apply text-lg font-semibold; }
   button:not(:disabled), summary, select { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-or); outline-offset: 2px; }
+  ::selection { background: #c9d5ff; }
+  ::placeholder { color: #667085; opacity: 1; }
+  :focus-visible { outline: 3px solid var(--color-marque); outline-offset: 2px; }
+  .bg-nuit :focus-visible { outline-color: var(--color-attente-vif); }
+  a, button, .bouton, .bouton-2, .champ { transition: background-color .15s, border-color .15s, color .15s; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 }
 
 @layer components {
-  .champ { @apply block w-full min-h-11 rounded-md border border-[#918b7d] bg-white px-3 py-2; }
-  .bouton { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-vert bg-vert px-4 py-2 font-semibold text-white hover:bg-vert-vif disabled:opacity-60; }
-  .bouton-2 { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[#918b7d] bg-white px-4 py-2 font-semibold text-encre hover:bg-lin disabled:opacity-60; }
-  .bouton-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-rouge bg-white px-4 py-2 font-semibold text-rouge hover:bg-rouge-clair disabled:opacity-60; }
-  .carte { @apply rounded-lg border border-trait bg-white p-4 sm:p-5; }
-  .lien { @apply font-semibold text-vert underline decoration-trait underline-offset-4 hover:decoration-vert; }
-  .etiquette { @apply inline-block rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap; }
+  .champ { @apply block w-full min-h-11 rounded-lg border border-bord bg-white px-3 py-2 hover:border-encre; }
+  .bouton { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-marque bg-marque px-4 py-2 font-semibold text-white hover:border-marque-fonce hover:bg-marque-fonce active:bg-nuit disabled:opacity-60; }
+  .bouton-2 { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#c3cad6] bg-white px-4 py-2 font-semibold text-encre hover:border-bord hover:bg-fond active:bg-trait disabled:opacity-60; }
+  .bouton-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#c3cad6] bg-white px-4 py-2 font-semibold text-danger hover:border-danger hover:bg-danger-clair disabled:opacity-60; }
+  .carte { @apply rounded-xl border border-trait bg-white p-4 sm:p-5; }
+  .lien { @apply font-semibold text-marque underline decoration-transparent underline-offset-4 hover:decoration-marque; }
+  .etiquette { @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 align-middle text-sm font-semibold tracking-normal whitespace-nowrap; }
+
+  /* Une liste de lignes dans un cadre blanc */
+  .liste { @apply divide-y divide-trait overflow-hidden rounded-xl border border-trait bg-white; }
+  .liste > li { @apply px-4; }
+  .liste > li:has(> a:only-child):hover { @apply bg-marque-clair/60; }
+
+  .cadre-tableau { @apply overflow-x-auto rounded-xl border border-trait bg-white; }
   .tableau { @apply w-full border-collapse text-left; }
-  .tableau th { @apply border-b border-trait px-3 py-2 text-sm font-semibold text-gris whitespace-nowrap; }
-  .tableau td { @apply border-b border-trait px-3 py-2.5 align-middle; }
+  .tableau th { @apply border-b border-trait bg-[#f9fafc] px-4 py-2.5 text-sm font-semibold text-gris whitespace-nowrap; }
+  .tableau td { @apply border-b border-trait px-4 py-3 align-middle; }
   .tableau tbody tr:last-child td { @apply border-b-0; }
   .tableau .n { @apply text-right tabular-nums; }
+
+  /* La partie du stock déjà demandée, dans la barre de stock */
+  .hachures { background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / .65) 0 2px, transparent 2px 5px); }
 }
 
 @media print {
   @page { size: A4; margin: 14mm; }
   body { font-size: 11pt; print-color-adjust: exact; }
-  .carte { border: 0; padding: 0; }
+  .carte, .cadre-tableau { border: 0; padding: 0; }
 }

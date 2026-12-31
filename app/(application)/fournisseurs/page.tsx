@@ -22,7 +22,7 @@ export default async function Page() {
     <>
       <Entete titre="Fournisseurs" sous="Ceux qui livrent le magasin." />
       <Formulaire adresse="/api/fournisseurs" bouton="Ajouter le fournisseur" vider className="carte mb-8 grid gap-4"><Champs /></Formulaire>
-      <ul className="divide-y divide-trait border-y border-trait">
+      <ul className="liste">
         {fournisseurs.map((f) => (
           <li key={f.id} className="py-3">
             <div className="flex flex-wrap items-center justify-between gap-3">

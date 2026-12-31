@@ -48,4 +48,4 @@ next-env.d.ts
 # base de données locale et client Prisma fabriqué
 /donnees/
 /prisma/client/
-/donnees-essais/
+/donnees-*/

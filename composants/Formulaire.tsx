@@ -49,8 +49,8 @@ export function Formulaire({ adresse, methode = 'POST', bouton, apres, vider, li
 export function Bas({ erreur, fait, children }: { erreur: string; fait?: boolean; children: React.ReactNode }) {
   return (
     <div className="grid gap-3">
-      {erreur && <p role="alert" className="rounded-md bg-rouge-clair px-3 py-2 font-medium text-rouge">{erreur}</p>}
-      <div className="flex flex-wrap items-center gap-3">{children}<span role="status" className="font-semibold text-vert">{fait && 'Enregistré'}</span></div>
+      {erreur && <p role="alert" className="rounded-md bg-danger-clair px-3 py-2 font-medium text-danger">{erreur}</p>}
+      <div className="flex flex-wrap items-center gap-3">{children}<span role="status" className="font-semibold text-bon">{fait && 'Enregistré'}</span></div>
     </div>
   );
 }

@@ -48,7 +48,7 @@ Tout se fait dans l'application, sans toucher au code :
 | --- | --- |
 | Les unités, la monnaie, les noms des états | `reglages/application.ts` |
 | Les autorisations et celles de chaque rôle | `reglages/droits.ts` |
-| Les couleurs | le début de `app/globals.css` |
+| Les couleurs et le style | le début de `app/globals.css` |
 | La fiche imprimée | `app/(application)/demandes/[id]/fiche/page.tsx` |
 | Un écran | `app/(application)/`, un dossier par écran |
 | Le menu | `app/(application)/layout.tsx` |

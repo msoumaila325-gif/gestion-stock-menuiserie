@@ -13,8 +13,8 @@ export default async function Page() {
   return (
     <>
       <Entete titre="Catégories" sous="Pour ranger les articles par famille." />
-      <Formulaire adresse="/api/categories" bouton="Ajouter" vider className="mb-8 grid max-w-md gap-3"><Champ nom="Nouvelle catégorie"><input name="nom" className="champ" required maxLength={60} /></Champ></Formulaire>
-      <ul className="max-w-3xl divide-y divide-trait border-y border-trait">
+      <Formulaire adresse="/api/categories" bouton="Ajouter" vider className="carte mb-8 grid max-w-3xl gap-3"><Champ nom="Nouvelle catégorie"><input name="nom" className="champ" required maxLength={60} /></Champ></Formulaire>
+      <ul className="max-w-3xl liste">
         {categories.map((c) => (
           <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
             <span className={c.archive ? 'text-gris' : ''}><span className="font-semibold">{c.nom}</span> <span className="text-sm text-gris">{c.archive ? 'retirée' : `${c._count.articles} article${c._count.articles > 1 ? 's' : ''}`}</span></span>

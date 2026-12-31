@@ -37,7 +37,7 @@ export function FormulaireDemande({ articles, menuisiers, commandes, demande, co
   }
 
   return (
-    <form onSubmit={valider} className="grid max-w-3xl gap-6">
+    <form onSubmit={valider} className="carte grid max-w-4xl gap-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <Champ nom="Meuble à fabriquer" aide="Facultatif : pour savoir quel meuble a utilisé quoi.">
           <select className="champ" value={commandeId} onChange={(e) => choisirCommande(e.target.value)}>

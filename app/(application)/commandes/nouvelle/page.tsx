@@ -12,7 +12,7 @@ export default async function Page() {
   return (
     <>
       <Entete titre="Nouvelle commande" retour={{ href: '/commandes', nom: 'Commandes' }} />
-      <Formulaire adresse="/api/commandes" bouton="Enregistrer la commande" apres="/commandes/:id" className="grid max-w-3xl gap-6"><ChampsCommande menuisiers={await choixMenuisiers()} /></Formulaire>
+      <Formulaire adresse="/api/commandes" bouton="Enregistrer la commande" apres="/commandes/:id" className="carte grid max-w-3xl gap-6"><ChampsCommande menuisiers={await choixMenuisiers()} /></Formulaire>
     </>
   );
 }

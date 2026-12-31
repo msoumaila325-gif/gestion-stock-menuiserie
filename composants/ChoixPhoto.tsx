@@ -27,13 +27,13 @@ export function ChoixPhoto({ adresse, existe, nom, transparent, children }: { ad
     <div className="flex flex-wrap items-center gap-4">
       {children}
       <div className="flex flex-wrap gap-2">
-        <label className="bouton-2 cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-or">
+        <label className="bouton-2 cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-marque">
           {enCours ? 'Envoi…' : `${existe ? 'Changer' : 'Ajouter'} ${nom}`}
           <input type="file" accept="image/*" className="sr-only" disabled={enCours} onChange={choisir} />
         </label>
         {existe && <button type="button" className="bouton-danger" disabled={enCours} onClick={() => envoyer(adresse, 'DELETE')}>Enlever</button>}
       </div>
-      {erreur && <p role="alert" className="w-full rounded-md bg-rouge-clair px-3 py-2 font-medium text-rouge">{erreur}</p>}
+      {erreur && <p role="alert" className="w-full rounded-md bg-danger-clair px-3 py-2 font-medium text-danger">{erreur}</p>}
     </div>
   );
 }

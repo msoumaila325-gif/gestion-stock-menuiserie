@@ -9,5 +9,5 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   await exiger('admin');
   const u = await base.utilisateur.findUnique({ where: { id: (await params).id } });
   if (!u) notFound();
-  return <><Entete titre={u.nom} retour={{ href: '/utilisateurs', nom: 'Utilisateurs' }} /><Formulaire adresse={`/api/utilisateurs/${u.id}`} methode="PUT" bouton="Enregistrer" listes={['droits']} ouiNon={['actif']} className="grid max-w-3xl gap-6"><ChampsUtilisateur utilisateur={u} /></Formulaire></>;
+  return <><Entete titre={u.nom} retour={{ href: '/utilisateurs', nom: 'Utilisateurs' }} /><Formulaire adresse={`/api/utilisateurs/${u.id}`} methode="PUT" bouton="Enregistrer" listes={['droits']} ouiNon={['actif']} className="carte grid max-w-3xl gap-6"><ChampsUtilisateur utilisateur={u} /></Formulaire></>;
 }

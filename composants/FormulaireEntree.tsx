@@ -20,7 +20,7 @@ export function FormulaireEntree({ articles, fournisseurs }: { articles: ChoixAr
   }
 
   return (
-    <form onSubmit={valider} className="grid max-w-3xl gap-6">
+    <form onSubmit={valider} className="carte grid max-w-4xl gap-6">
       <Champ nom="Fournisseur">
         <select className="champ" value={fournisseurId} onChange={(e) => setFournisseur(e.target.value)}>
           <option value="">Non précisé</option>

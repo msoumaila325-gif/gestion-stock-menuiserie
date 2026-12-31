@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Avancement } from '@/composants/Avancement';
+import { Avancement, Etapes } from '@/composants/Avancement';
 import { ChampsCommande } from '@/composants/ChampsCommande';
 import { Entete, EtatC, EtatD, Tableau } from '@/composants/Elements';
 import { Formulaire } from '@/composants/Formulaire';
@@ -36,11 +36,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <Entete titre={<>{c.meuble} <EtatC etat={c.avancement} /></>} sous={`${numeroCommande(c.id)} · enregistrée le ${dateHeure(c.creeLe)}`} retour={mien && !peut(personne, 'commandes.voir') ? { href: `/personnel/${personne.id}`, nom: 'Mes travaux' } : { href: '/commandes', nom: 'Commandes' }}>
         {peut(personne, 'demandes.gerer') && !fini && <Link href={`/demandes/nouvelle?commande=${c.id}`} className="bouton">Demander du matériel</Link>}
       </Entete>
-      <dl className="mb-6 flex flex-wrap gap-x-10 gap-y-3">
-        <div><dt className="text-gris">Client</dt><dd className="font-semibold">{c.client}</dd>{c.telephone && <dd><a className="lien" href={`tel:${c.telephone.replace(/[^\d+]/g, '')}`}>{c.telephone}</a></dd>}</div>
-        <div><dt className="text-gris">Menuisier</dt><dd className="font-semibold">{c.menuisier?.nom ?? 'À choisir'}</dd></div>
-        <div><dt className="text-gris">Date prévue</dt><dd className="font-semibold">{jour(c.datePrevue) || 'Non fixée'}</dd></div>
-        {c.description && <div className="basis-full"><dt className="text-gris">Description</dt><dd className="whitespace-pre-line">{c.description}</dd></div>}
+      {c.avancement !== 'ANNULE' && <Etapes actuel={c.avancement} />}
+      <dl className="carte mb-6 flex flex-wrap gap-x-10 gap-y-3">
+        <div><dt className="text-sm text-gris">Client</dt><dd className="font-semibold">{c.client}</dd>{c.telephone && <dd><a className="lien" href={`tel:${c.telephone.replace(/[^\d+]/g, '')}`}>{c.telephone}</a></dd>}</div>
+        <div><dt className="text-sm text-gris">Menuisier</dt><dd className="font-semibold">{c.menuisier?.nom ?? 'À choisir'}</dd></div>
+        <div><dt className="text-sm text-gris">Date prévue</dt><dd className="font-semibold">{jour(c.datePrevue) || 'Non fixée'}</dd></div>
+        {c.description && <div className="basis-full"><dt className="text-sm text-gris">Description</dt><dd className="whitespace-pre-line">{c.description}</dd></div>}
       </dl>
       {(gerer || (mien && !fini)) && <div className="carte mb-8"><Avancement id={c.id} actuel={c.avancement} bureau={gerer} /></div>}
       {gerer && <details className="carte mb-8"><summary className="font-semibold">Modifier la commande</summary><Formulaire adresse={`/api/commandes/${c.id}`} methode="PUT" bouton="Enregistrer" className="mt-5 grid max-w-3xl gap-6"><ChampsCommande commande={c} menuisiers={menuisiers} /></Formulaire></details>}
@@ -48,10 +49,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <section><h2 className="mb-3">Matériel utilisé</h2>
           <Tableau lignes={materiel.size} vide="Aucun article remis pour ce meuble."><tbody>{[...materiel.values()].map((m) => <tr key={m.nom}><td className="font-medium">{m.nom}</td><td className="n">{quantite(m.n, m.unite)}</td></tr>)}</tbody></Tableau>
           {prixVisible && cout > 0 && <p className="mt-3">Coût du matériel, aux derniers prix d&apos;achat : <span className="font-semibold">{prix(Math.round(cout))}</span></p>}
-          {c.demandes.length > 0 && <><h2 className="mt-6 mb-3">Demandes</h2><ul className="divide-y divide-trait border-y border-trait">{c.demandes.map((d) => <li key={d.id} className="flex items-center justify-between gap-3 py-2.5"><span><Link className="lien" href={`/demandes/${d.id}`}>{numeroDemande(d.id)}</Link> {d.menuisier.nom}</span><EtatD etat={d.etat} /></li>)}</ul></>}
+          {c.demandes.length > 0 && <><h2 className="mt-6 mb-3">Demandes</h2><ul className="liste">{c.demandes.map((d) => <li key={d.id} className="flex items-center justify-between gap-3 py-2.5"><span><Link className="lien" href={`/demandes/${d.id}`}>{numeroDemande(d.id)}</Link> {d.menuisier.nom}</span><EtatD etat={d.etat} /></li>)}</ul></>}
         </section>
         <section><h2 className="mb-3">Suivi du travail</h2>
-          <ol className="divide-y divide-trait border-y border-trait">{c.suivis.map((s) => <li key={s.id} className="py-2.5"><span className="font-semibold">{AVANCEMENTS[s.avancement]}</span> <span className="text-sm text-gris">{dateHeure(s.creeLe)} · {s.auteur.nom}</span>{s.note && <p>{s.note}</p>}</li>)}</ol>
+          <ol className="liste">{c.suivis.map((s) => <li key={s.id} className="py-2.5"><span className="font-semibold">{AVANCEMENTS[s.avancement]}</span> <span className="text-sm text-gris">{dateHeure(s.creeLe)} · {s.auteur.nom}</span>{s.note && <p>{s.note}</p>}</li>)}</ol>
         </section>
       </div>
     </>

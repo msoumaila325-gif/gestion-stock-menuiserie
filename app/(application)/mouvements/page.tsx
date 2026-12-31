@@ -24,7 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Recherche }
     <>
       <Entete titre="Historique et rapports" sous={`${total} mouvement${total > 1 ? 's' : ''} de stock`}><Imprimer /><a href={`/api/rapports/mouvements?${filtres}`} className="bouton-2">Exporter vers Excel</a></Entete>
       <h1 className="mb-4 hidden print:block">Mouvements de stock{f.du && ` du ${f.du.split('-').reverse().join('/')}`}{f.au && ` au ${f.au.split('-').reverse().join('/')}`}</h1>
-      <form className="mb-6 grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4 print:hidden">
+      <form className="carte mb-6 grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4 print:hidden">
         <Champ nom="Du"><input name="du" type="date" className="champ" defaultValue={f.du} /></Champ>
         <Champ nom="Au"><input name="au" type="date" className="champ" defaultValue={f.au} /></Champ>
         <Champ nom="Type"><select name="type" className="champ" defaultValue={f.type ?? ''}><option value="">Tous</option>{Object.entries(TYPES_MOUVEMENT).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></Champ>

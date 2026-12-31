@@ -3,6 +3,8 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   poweredByHeader: false,
   // L'aperçu de GitHub Codespaces, seulement pendant le développement
+  // Cache le petit bouton de Next.js, qui couvrait le menu
+  devIndicators: false,
   allowedDevOrigins: ['*.app.github.dev'],
   async headers() {
     return [{

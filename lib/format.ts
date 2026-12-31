@@ -26,3 +26,5 @@ export const aujourdhui = () => new Date(new Intl.DateTimeFormat('en-CA', { time
 const code = (lettre: string) => (id: number) => `${lettre}-${String(id).padStart(4, '0')}`;
 /** Les numéros écrits sur les fiches : D-0012, C-0003… */
 export const numeroDemande = code('D'), numeroCommande = code('C'), numeroEntree = code('E'), numeroInventaire = code('I');
+/** « 1 200,5 » écrit par une personne donne 1200.5 */
+export const lireQuantite = (t: string) => Number(t.replace(/\s/g, '').replace(',', '.')) || 0;

@@ -23,7 +23,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       {i.etat === 'OUVERT'
         ? <Comptage id={i.id} lignes={i.lignes.map((l) => ({ id: l.id, nom: l.article.nom, reference: l.article.reference, unite: l.article.unite, prevu: l.compte === null ? l.article.stock.toNumber() : l.prevu.toNumber(), compte: l.compte?.toNumber() ?? null }))} />
         : <Tableau lignes={comptees.length} vide="Aucun article compté."><thead><tr><th>Article</th><th className="n">Prévu</th><th className="n">Compté</th><th className="n">Écart</th></tr></thead>
-            <tbody>{comptees.map((l) => { const ecart = l.compte!.minus(l.prevu); return <tr key={l.id}><td className="font-medium">{l.article.nom}</td><td className="n">{quantite(l.prevu, l.article.unite)}</td><td className="n">{nombre(l.compte!)}</td><td className={`n font-semibold ${ecart.isZero() ? '' : 'text-rouge'}`}>{signe(ecart)}</td></tr>; })}</tbody></Tableau>}
+            <tbody>{comptees.map((l) => { const ecart = l.compte!.minus(l.prevu); return <tr key={l.id}><td className="font-medium">{l.article.nom}</td><td className="n">{quantite(l.prevu, l.article.unite)}</td><td className="n">{nombre(l.compte!)}</td><td className={`n font-semibold ${ecart.isZero() ? '' : 'text-danger'}`}>{signe(ecart)}</td></tr>; })}</tbody></Tableau>}
     </>
   );
 }
